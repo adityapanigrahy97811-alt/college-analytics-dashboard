@@ -1,0 +1,153 @@
+{
+  "pipeline_start": "2026-05-05T09:18:48.789174",
+  "pipeline_end": null,
+  "steps": [
+    {
+      "step": "load_data",
+      "description": "Loaded 248 rows, 13 columns",
+      "timestamp": "2026-05-05T09:18:48.840713"
+    },
+    {
+      "step": "standardize_columns",
+      "description": "Renamed 13 columns. Resolved 3 duplicate Email columns and 3 duplicate Phone columns.",
+      "timestamp": "2026-05-05T09:18:48.841460",
+      "details": {
+        "old_columns": [
+          "College Name",
+          "      Location",
+          "   TPO Name",
+          "       Email",
+          "    Phone number",
+          "      Director ",
+          "Email",
+          " Phone Number",
+          "      Principal ",
+          "      Email",
+          "  Phone Number",
+          "  College Type",
+          "      City"
+        ],
+        "new_columns": [
+          "college_name",
+          "location",
+          "tpo_name",
+          "tpo_email",
+          "tpo_phone",
+          "director_name",
+          "director_email",
+          "director_phone",
+          "principal_name",
+          "principal_email",
+          "principal_phone",
+          "college_type",
+          "city"
+        ]
+      }
+    },
+    {
+      "step": "remove_duplicates",
+      "description": "Removed 0 duplicate rows",
+      "timestamp": "2026-05-05T09:18:48.849606"
+    },
+    {
+      "step": "clean_text_fields",
+      "description": "Applied title case to names, lowercase to emails, stripped whitespace",
+      "timestamp": "2026-05-05T09:18:48.884497"
+    },
+    {
+      "step": "validate_emails",
+      "description": "Validated emails, marked 17 invalid as NaN",
+      "timestamp": "2026-05-05T09:18:48.903020"
+    },
+    {
+      "step": "clean_phone_numbers",
+      "description": "Cleaned phone numbers across 3 columns, 662 valid numbers retained",
+      "timestamp": "2026-05-05T09:18:48.914858"
+    },
+    {
+      "step": "normalize_college_types",
+      "description": "Reduced college types from 42 to 12 categories",
+      "timestamp": "2026-05-05T09:18:48.922403"
+    },
+    {
+      "step": "standardize_cities",
+      "description": "Standardized city names, 31 unique cities",
+      "timestamp": "2026-05-05T09:18:48.931299"
+    },
+    {
+      "step": "handle_missing_values",
+      "description": "Remaining nulls: 200 total across all columns",
+      "timestamp": "2026-05-05T09:18:48.939024",
+      "details": {
+        "null_counts": {
+          "college_name": 0,
+          "location": 2,
+          "tpo_name": 32,
+          "tpo_email": 13,
+          "tpo_phone": 16,
+          "director_name": 19,
+          "director_email": 30,
+          "director_phone": 44,
+          "principal_name": 15,
+          "principal_email": 7,
+          "principal_phone": 22,
+          "college_type": 0,
+          "city": 0,
+          "state": 0
+        }
+      }
+    }
+  ],
+  "initial_shape": [
+    248,
+    13
+  ],
+  "final_shape": [
+    248,
+    16
+  ],
+  "data_quality_before": {
+    "total_rows": 248,
+    "total_columns": 13,
+    "null_counts": {
+      "College Name": 0,
+      "      Location": 2,
+      "   TPO Name": 32,
+      "       Email": 13,
+      "    Phone number": 14,
+      "      Director ": 19,
+      "Email": 13,
+      " Phone Number": 21,
+      "      Principal ": 15,
+      "      Email": 7,
+      "  Phone Number": 18,
+      "  College Type": 10,
+      "      City": 3
+    },
+    "null_percentage": 5.18
+  },
+  "data_quality_after": {
+    "total_rows": 248,
+    "total_columns": 16,
+    "null_counts": {
+      "id": 0,
+      "college_name": 0,
+      "college_type": 0,
+      "city": 0,
+      "state": 0,
+      "location": 2,
+      "tpo_name": 32,
+      "tpo_email": 13,
+      "tpo_phone": 16,
+      "director_name": 19,
+      "director_email": 30,
+      "director_phone": 44,
+      "principal_name": 15,
+      "principal_email": 7,
+      "principal_phone": 22,
+      "data_completeness": 0
+    },
+    "null_percentage": 5.04,
+    "avg_completeness": 94.24
+  }
+}
